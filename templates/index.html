@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .header {
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            background: #020617;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #1e293b;
+        }
+
+        .card h3 {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .card p {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .graphs img {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .form {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">🎬 Movie Recommendation System</div>
+
+<div class="container">
+
+    <!-- 🎯 Input -->
+    <div class="section form">
+        <h2>🎯 Get Recommendations</h2>
+        <form action="/recommend" method="post">
+            <input type="number" name="user_id" placeholder="User ID" required>
+            <input type="number" name="top_n" value="10">
+            <br>
+            <button type="submit">Recommend Movies</button>
+        </form>
+    </div>
+    
+    <!-- 📈 Graphs -->
+    <div class="section graphs">
+        <h2>📈 Model Analysis</h2>
+        <img src="/static/rmse.png">
+        <img src="/static/precision_recall.png">
+    </div>
+
+</div>
+
+</body>
+</html>
